@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the launch calendar update once a day
+
+[Timer]
+# Every day at 5:00 AM local time
+OnCalendar=*-*-* 05:00:00
+# If the PC was off or asleep at 5:00, run as soon as it's back
+Persistent=true
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target

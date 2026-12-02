@@ -1,0 +1,11 @@
+[Unit]
+Description=Rebuild the Florida launch calendar and push it to GitHub
+StartLimitIntervalSec=2h
+StartLimitBurst=4
+
+[Service]
+Type=oneshot
+ExecStart=%h/projects/launch_calendar/run.sh
+# Retry if it fails (e.g. network not up yet after waking from sleep)
+Restart=on-failure
+RestartSec=10min

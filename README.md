@@ -28,12 +28,27 @@ python3 update_calendar.py --push   # rebuild, then commit + push if it changed
 
 No pip installs needed (standard library only).
 
+## Daily schedule (systemd user timer)
+
+Runs `run.sh` every day at 5:00 AM. If the PC is off or asleep then, it runs when it comes back.
+
+```bash
+cp systemd/launch-calendar.* ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now launch-calendar.timer
+systemctl --user list-timers launch-calendar.timer   # shows next run
+journalctl --user -u launch-calendar.service          # systemd's log of runs
+```
+
+If you edit the files in `systemd/`, repeat the `cp` and `daemon-reload` lines.
+
 ## Files
 
 | File | Purpose |
 |---|---|
 | `update_calendar.py` | Download, filter, build, and optionally push |
 | `run.sh` | Wrapper for scheduled or startup runs |
+| `systemd/` | Daily timer + service (copied to `~/.config/systemd/user/`) |
 | `cape_canaveral_launches.ics` | The published calendar |
 | `data/` | Local only (gitignored): last raw feed and run log |
 
