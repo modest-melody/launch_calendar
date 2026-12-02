@@ -1,0 +1,3 @@
+# Raw downloaded feed and run logs (local only)
+data/
+__pycache__/
